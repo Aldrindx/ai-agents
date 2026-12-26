@@ -1,55 +1,23 @@
-# AI Agents
+# Agentic AI
 
-A practical, runnable syllabus based on the concepts in **Agentic AI** by Andrew Ng.
-The repository separates the core ideas from the implementation and includes no paid API
-dependency: all examples run locally, and an optional OpenAI adapter can be added later.
+Five practical modules. Each module folder keeps its explanation, runnable Python example, and
+diagram together. Examples use small local fixtures so they run without API keys or extra packages.
 
-## Study path
+| Module | What you will learn |
+|---|---|
+| [1. Introduction to Agentic Workflows](Module%201%20-%20Introduction%20to%20Agentic%20Workflows/) | Workflow basics, autonomy, agent components, and the action/observation loop |
+| [2. Reflection Design Pattern](Module%202%20-%20Reflection%20Design%20Pattern/) | Draft, critique, feedback, revise, and evaluate |
+| [3. Tool Use](Module%203%20-%20Tool%20Use/) | Define callable tools, describe parameters, and use results safely |
+| [4. Practical Tips for Building Agentic AI](Module%204%20-%20Practical%20Tips%20for%20Building%20Agentic%20AI/) | Traces, spans, evaluation, error analysis, and improving components |
+| [5. Patterns for Highly Autonomous Agents](Module%205%20-%20Patterns%20for%20Highly%20Autonomous%20Agents/) | Planning, replanning, and multi-agent collaboration patterns |
 
-1. [Foundations and the four components](syllabus/01-foundations.md)
-2. [Degrees of autonomy](syllabus/02-autonomy.md)
-3. [Agent building blocks](syllabus/03-building-blocks.md)
-4. [Tool use](syllabus/04-tool-use.md)
-5. [Reflection](syllabus/05-reflection.md)
-6. [Planning](syllabus/06-planning.md)
-7. [Multi-agent workflows and communication](syllabus/07-multi-agent.md)
-8. [Tracing and observability](syllabus/08-tracing.md)
-9. [Error analysis](syllabus/09-error-analysis.md)
-10. [Evaluation](syllabus/10-evaluation.md)
-11. [Safe code execution](syllabus/11-safety.md)
-12. [Model Context Protocol](syllabus/12-mcp.md)
-13. [End-to-end workflow design](syllabus/13-workflow-design.md)
+## Run an example
 
-## Quick start
+Use Python 3.10 or newer. No installation is needed.
 
 ```bash
-python -m pip install -e .
-python examples/01_foundations.py
-python examples/04_tools.py
-python examples/05_reflection.py
-python examples/06_planning.py
-python examples/07_multi_agent.py
-python examples/08_tracing.py
-python -m pytest -q
+python "Module 1 - Introduction to Agentic Workflows/example.py"
 ```
 
-## Architecture
-
-```mermaid
-flowchart LR
-    Goal([Goal]) --> Brain[Brain / LLM]
-    Brain --> Plan[Plan]
-    Plan --> Action[Tool or code action]
-    Action --> Observation[Observation]
-    Memory[(Memory)] --> Brain
-    Observation --> Brain
-    Brain -->|goal complete| Result([Result])
-```
-
-## Repository layout
-
-- `src/ai_agents/` — small reusable agent framework
-- `examples/` — runnable demonstrations for each major concept
-- `syllabus/` — concept explanations with diagrams and code links
-- `tests/` — focused behavior and evaluation tests
-- `diagrams/` — reusable SVG explanations
+Each module's `example.py` can be run directly. Its `explanation.md` describes the idea and the
+diagram in that folder.
