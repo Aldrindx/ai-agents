@@ -3,6 +3,8 @@
 A planning agent receives a goal, decomposes it, chooses tools, executes steps, observes results,
 and replans after failures.
 
+![Planning agent](../diagrams/planning-agent.svg)
+
 ```mermaid
 flowchart LR
     Goal --> Decompose

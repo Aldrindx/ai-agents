@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330">
+  <rect width="900" height="330" fill="#fff"/>
+  <g font-family="Arial" text-anchor="middle" fill="#17233c">
+    <text x="450" y="38" font-size="28" font-weight="700">Model Context Protocol</text>
+    <g stroke="#2455a4" stroke-width="3" fill="#eef4ff">
+      <rect x="40" y="115" width="180" height="100" rx="12"/><rect x="360" y="115" width="180" height="100" rx="12"/><rect x="680" y="115" width="180" height="100" rx="12"/>
+    </g>
+    <g font-size="20"><text x="130" y="155" font-weight="700">MCP Host</text><text x="130" y="185" font-size="15">AI application</text><text x="450" y="155" font-weight="700">MCP Client</text><text x="450" y="185" font-size="15">Protocol bridge</text><text x="770" y="155" font-weight="700">MCP Server</text><text x="770" y="185" font-size="15">Tools and resources</text></g>
+    <path d="M220 165H360M540 165H680" stroke="#17233c" stroke-width="4"/>
+    <rect x="300" y="250" width="300" height="55" rx="10" fill="#e9fbef" stroke="#32a852" stroke-width="3"/>
+    <text x="450" y="284" font-size="18">Standard discovery, calls, and schemas</text>
+  </g>
+</svg>

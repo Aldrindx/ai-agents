@@ -1,8 +1,10 @@
-# 10. Safety and Sandboxing
+# 11. Safe Code Execution
 
 Code execution outside a sandbox can modify the filesystem or host system. Run untrusted code in
 an isolated container with limited permissions, restricted network access, no secrets, and a
 bounded timeout.
+
+![Sandbox boundaries](../diagrams/sandbox.svg)
 
 ```mermaid
 flowchart LR

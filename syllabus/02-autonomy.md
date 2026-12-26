@@ -3,6 +3,8 @@
 Autonomy is a spectrum. A fixed workflow always executes the same steps. A more autonomous
 agent decides which steps, tools, and retries are needed.
 
+![Autonomy spectrum](../diagrams/autonomy-spectrum.svg)
+
 ```mermaid
 flowchart LR
     A[Fixed workflow] -->|more adaptive| B[Tool-choosing workflow]

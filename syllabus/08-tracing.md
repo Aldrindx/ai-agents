@@ -3,6 +3,8 @@
 A trace is the complete ordered log of a run. A span is one LLM call or tool call inside the trace.
 Record inputs, outputs, errors, latency, tokens, and cost.
 
+![Trace and span model](../diagrams/trace-span.svg)
+
 ```mermaid
 gantt
     title Trace

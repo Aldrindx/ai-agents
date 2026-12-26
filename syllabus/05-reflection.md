@@ -4,6 +4,8 @@ Reflection means checking a draft with internal criteria or external feedback, t
 External feedback is strongest because code execution, tests, databases, and validators provide
 facts the model cannot infer reliably.
 
+![Reflection loop](../diagrams/reflection-loop.svg)
+
 ```mermaid
 sequenceDiagram
     participant Agent

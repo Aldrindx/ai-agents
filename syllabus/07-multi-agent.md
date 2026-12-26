@@ -8,4 +8,6 @@ There are three useful communication patterns:
 | All-to-all | Agents communicate directly | Brainstorming and debate |
 | Pipeline | Fixed sequence | Assembly-line tasks |
 
+![Multi-agent communication patterns](../diagrams/multi-agent.svg)
+
 Run `python examples/07_multi_agent.py`.

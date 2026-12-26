@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340">
+  <rect width="900" height="340" fill="#fff"/>
+  <text x="450" y="42" text-anchor="middle" font-family="Arial" font-size="28" font-weight="700" fill="#17233c">Autonomy Spectrum</text>
+  <line x1="80" y1="115" x2="820" y2="115" stroke="#17233c" stroke-width="8"/>
+  <polygon points="70,115 95,100 95,130" fill="#17233c"/><polygon points="830,115 805,100 805,130" fill="#17233c"/>
+  <text x="80" y="82" font-family="Arial" font-size="18" fill="#17233c">Less autonomous</text>
+  <text x="820" y="82" text-anchor="end" font-family="Arial" font-size="18" fill="#17233c">More autonomous</text>
+  <g font-family="Arial" font-size="17" fill="#17233c">
+    <rect x="80" y="155" width="210" height="120" rx="12" fill="#e7f1ff" stroke="#2455a4" stroke-width="3"/>
+    <text x="185" y="185" text-anchor="middle" font-weight="700">Fixed Workflow</text>
+    <text x="185" y="215" text-anchor="middle">Developer controls flow</text><text x="185" y="240" text-anchor="middle">Tools run in fixed order</text>
+    <rect x="345" y="155" width="210" height="120" rx="12" fill="#f4edff" stroke="#7a4eb2" stroke-width="3"/>
+    <text x="450" y="185" text-anchor="middle" font-weight="700">Agentic Workflow</text>
+    <text x="450" y="215" text-anchor="middle">Model chooses steps</text><text x="450" y="240" text-anchor="middle">Tools and retries adapt</text>
+    <rect x="610" y="155" width="210" height="120" rx="12" fill="#e9fbef" stroke="#32a852" stroke-width="3"/>
+    <text x="715" y="185" text-anchor="middle" font-weight="700">Highly Autonomous</text>
+    <text x="715" y="215" text-anchor="middle">Creates and replans</text><text x="715" y="240" text-anchor="middle">Broad action freedom</text>
+  </g>
+</svg>

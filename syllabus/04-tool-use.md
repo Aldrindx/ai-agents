@@ -3,6 +3,8 @@
 A tool is code the model can request. The model receives a name, description, parameter schema,
 and decides when to call it.
 
+![Tool use sequence](../diagrams/tool-use.svg)
+
 ```python
 Tool(
     name="get_current_time",

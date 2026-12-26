@@ -2,6 +2,8 @@
 
 An agentic system combines a goal, a reasoning model, memory, tools, and an action/observation loop.
 
+![Four agent components](../diagrams/four-components.svg)
+
 ```mermaid
 flowchart LR
     Goal --> Brain[Brain / LLM]
