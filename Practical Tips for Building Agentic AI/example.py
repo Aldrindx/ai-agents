@@ -12,6 +12,12 @@ class Span:
     duration_ms: float
 
 
+@dataclass(frozen=True)
+class Source:
+    title: str
+    quality: int
+
+
 def main() -> None:
     trace: list[Span] = []
 
@@ -21,9 +27,9 @@ def main() -> None:
 
     started = perf_counter()
     candidates = [
-        {"title": "Telescope observations of a black hole", "quality": 5},
-        {"title": "Unverified viral space story", "quality": 1},
-        {"title": "Astronomy journal overview", "quality": 4},
+        Source("Telescope observations of a black hole", 5),
+        Source("Unverified viral space story", 1),
+        Source("Astronomy journal overview", 4),
     ]
     trace.append(Span("tool: search", query, f"{len(candidates)} candidate results", (perf_counter() - started) * 1000))
 
@@ -32,7 +38,7 @@ def main() -> None:
     trace.append(Span(
         "model: select sources",
         "candidate titles and quality labels",
-        ", ".join(result["title"] for result in selected),
+        ", ".join(result.title for result in selected),
         (perf_counter() - started) * 1000,
     ))
 
@@ -42,8 +48,8 @@ def main() -> None:
         print(f"  input:  {span.input_summary}")
         print(f"  output: {span.output_summary}")
 
-    def evaluate(results: list[dict]) -> bool:
-        low_quality = [result for result in results if result["quality"] < 3]
+    def evaluate(results: list[Source]) -> bool:
+        low_quality = [result for result in results if result.quality < 3]
         passed = len(results) == 2 and not low_quality
         print(f"- selected source count: {len(results)} (expected: 2)")
         print(f"- low-quality selected sources: {len(low_quality)} (expected: 0)")
@@ -55,12 +61,12 @@ def main() -> None:
     if not passed:
         print("\nRoot cause: search ranking let a weak source reach selection.")
         print("Fix: rank candidates by source quality before selecting.")
-        selected = sorted(candidates, key=lambda result: result["quality"], reverse=True)[:2]
+        selected = sorted(candidates, key=lambda result: result.quality, reverse=True)[:2]
         started = perf_counter()
         trace.append(Span(
             "model: select sources after fix",
             "candidate titles and quality labels",
-            ", ".join(result["title"] for result in selected),
+            ", ".join(result.title for result in selected),
             (perf_counter() - started) * 1000,
         ))
         print("\nAfter retrieval fix:")

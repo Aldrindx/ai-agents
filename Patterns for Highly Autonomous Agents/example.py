@@ -3,7 +3,8 @@
 
 def flight_search(origin: str, destination: str) -> list[dict]:
     """Return mock flight options for illustrating a tool-driven plan."""
-    assert origin == "DEL" and destination == "TYO"
+    if origin != "DEL" or destination != "TYO":
+        raise ValueError("the local example supports only DEL to TYO")
     return [
         {"flight": "AI-101", "price": 42000},
         {"flight": "JL-220", "price": 38500},
@@ -15,6 +16,8 @@ def plan_trip() -> dict:
     print("Goal: find the cheapest flight from Delhi to Tokyo")
     print("Plan: 1) search flights  2) compare prices  3) report the minimum")
     flights = flight_search("DEL", "TYO")
+    if not flights:
+        raise RuntimeError("flight search returned no options")
     print(f"Observation: {len(flights)} mock flight options returned")
     cheapest = min(flights, key=lambda item: item["price"])
     return cheapest

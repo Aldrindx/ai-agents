@@ -1,6 +1,7 @@
 """Small local tools: current time and compound-interest calculation."""
 
 from datetime import datetime
+from math import isfinite
 
 
 def get_current_time() -> str:
@@ -10,10 +11,20 @@ def get_current_time() -> str:
 
 def compound_interest(principal: float, annual_rate: float, years: int) -> float:
     """Return the balance for annual compounding."""
+    if isinstance(principal, bool) or not isinstance(principal, (int, float)):
+        raise TypeError("principal must be a number")
     if principal < 0:
         raise ValueError("principal must not be negative")
+    if not isfinite(principal):
+        raise ValueError("principal must be finite")
+    if isinstance(annual_rate, bool) or not isinstance(annual_rate, (int, float)):
+        raise TypeError("annual_rate must be a number")
     if annual_rate < 0:
         raise ValueError("annual_rate must not be negative")
+    if not isfinite(annual_rate):
+        raise ValueError("annual_rate must be finite")
+    if isinstance(years, bool) or not isinstance(years, int):
+        raise TypeError("years must be an integer")
     if years < 0:
         raise ValueError("years must not be negative")
     return principal * (1 + annual_rate) ** years

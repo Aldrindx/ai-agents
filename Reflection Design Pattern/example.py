@@ -6,8 +6,8 @@ def review_and_revise(draft: str) -> tuple[str, list[str]]:
     revised = draft
 
     if "next month" in revised:
-        issues.append("Replace the ambiguous date with specific dates.")
-        revised = revised.replace("next month", "July 5-7")
+        issues.append("Replace the ambiguous date with dates confirmed by the sender.")
+        revised = revised.replace("next month", "[specific dates]")
     if "fre for dinner" in revised:
         issues.append("Correct the typo 'fre'.")
         revised = revised.replace("fre for dinner", "free for dinner")

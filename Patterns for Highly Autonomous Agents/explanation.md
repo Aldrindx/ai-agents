@@ -1,4 +1,4 @@
-# Module 5: Patterns for Highly Autonomous Agents
+# Patterns for Highly Autonomous Agents
 
 Highly autonomous agents make more decisions at run time. Two patterns make that behavior easier
 to understand and control: **planning** and **multi-agent collaboration**.
@@ -15,9 +15,7 @@ but must execute in a safe sandbox.
 - **All-to-all**: peers communicate directly; collaboration can be fast but harder to coordinate.
 - **Pipeline**: each specialist hands its output to the next role.
 
-![Planning loop and communication patterns](diagram.svg)
-
-## Example from this topic
+## Example
 
 The program uses a local flight-search fixture to plan a Delhi-to-Tokyo trip and select the
 lowest-priced option. It then demonstrates a pipeline for a small software task: a planner
@@ -27,5 +25,5 @@ no software is generated dynamically.
 Run:
 
 ```bash
-python "Module 5 - Patterns for Highly Autonomous Agents/example.py"
+python "Patterns for Highly Autonomous Agents/example.py"
 ```

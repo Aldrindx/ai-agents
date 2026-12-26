@@ -1,4 +1,4 @@
-# Module 4: Practical Tips for Building Agentic AI
+# Practical Tips for Building Agentic AI
 
 Build the simplest workflow that can meet the goal, then improve it using evidence from evaluation.
 Do not assume the model is the cause of every failure: search, retrieval, parsing, tools, and
@@ -11,8 +11,6 @@ application code can fail independently.
 3. Find failures with objective checks or a clearly defined rubric.
 4. Inspect the earliest incorrect span and identify the component responsible.
 5. Tune or replace that component, then rerun the full evaluation set.
-
-![Trace-first workflow for improving an agent](diagram.svg)
 
 ## Traces and spans
 
@@ -31,7 +29,14 @@ than asking a judge whether the result is simply "good."
 Never run untrusted generated code directly on a developer machine. Use a restricted sandbox with
 limited files and network access, resource limits, and a timeout. Do not pass secrets into it.
 
-## Example from this topic
+## Model Context Protocol
+
+The Model Context Protocol (MCP) provides a standard way for an application to connect a model to
+tools and data sources. A consistent interface makes it easier to reuse integrations across
+applications. Treat connected tools as capabilities with explicit permissions; do not grant more
+access than the task needs.
+
+## Example
 
 The runnable example records a mock research trace and checks whether selected sources meet a
 minimum quality threshold. It finds a weak result, diagnoses retrieval as the problem, improves
@@ -40,5 +45,5 @@ the selection step, and reruns the evaluation before changing the final answer.
 Run:
 
 ```bash
-python "Module 4 - Practical Tips for Building Agentic AI/example.py"
+python "Practical Tips for Building Agentic AI/example.py"
 ```
